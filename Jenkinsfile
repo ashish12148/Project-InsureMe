@@ -64,7 +64,7 @@ pipeline {
         
         stage('image-push'){
             steps {
-       	       withCredentials([usernamePassword(credentialsId: 'docker-creds', passwordVariable: 'dockerHubPassword', usernameVariable: 'dockerHubUser')]) {
+       	       withCredentials([usernamePassword(credentialsId: 'aws-credentials', passwordVariable: 'dockerHubPassword', usernameVariable: 'dockerHubUser')]) {
             	sh "docker login -u ${env.dockerHubUser} -p ${env.dockerHubPassword}"
                 sh 'docker push abhipraydh96/insure-b31'
                }
